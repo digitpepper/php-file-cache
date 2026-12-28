@@ -24,6 +24,7 @@ class FileCache
 		if (self::$is_constructed) {
 			return;
 		}
+		assert(isset($_SERVER['SCRIPT_FILENAME']) && is_string($_SERVER['SCRIPT_FILENAME']));
 		self::$cache_dir = \dirname($_SERVER['SCRIPT_FILENAME']) . '/cache';
 		self::$is_constructed = true;
 	}
