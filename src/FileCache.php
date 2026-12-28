@@ -53,7 +53,6 @@ class FileCache
 			$data = \json_encode($data);
 		} else {
 			throw new \Exception("Format $format is not supported.");
-
 		}
 		$bytes = \file_put_contents($filename_random, $data);
 		if ($bytes === false) {
