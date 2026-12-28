@@ -73,12 +73,12 @@ class FileCache
 	 * @return mixed|void
 	 * @throws \Exception
 	 */
-	public static function get(string $name, string $format = self::FORMAT_PHP)
+	public static function get(string $name, string $format = self::FORMAT_PHP, bool $use_stale = false)
 	{
 		self::construct();
 		$cache_dir = self::$cache_dir;
 		$filename = "$cache_dir/$name.$format";
-		if (!\is_file($filename) || \filemtime($filename) <= \time()) {
+		if (!\is_file($filename) || (!$use_stale && \filemtime($filename) <= \time())) {
 			return;
 		}
 		if ($format === self::FORMAT_PHP) {
@@ -93,6 +93,14 @@ class FileCache
 			throw new \Exception("Format $format is not supported.");
 		}
 		return $content;
+	}
+
+	public static function is_stale(string $name, string $format = self::FORMAT_PHP): bool
+	{
+		self::construct();
+		$cache_dir = self::$cache_dir;
+		$filename = "$cache_dir/$name.$format";
+		return \is_file($filename) && \filemtime($filename) <= \time();
 	}
 
 	/**
